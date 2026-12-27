@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{systems,alerts,getMetrics,filterSystems,getTrend}from'../src/data.js';
+test('fixture inventory is synthetic-sized and uses unique ids',()=>{assert.equal(systems.length,9);assert.equal(new Set(systems.map(s=>s.id)).size,systems.length);assert.ok(systems.every(s=>s.cpu>=0&&s.cpu<=100));});
+test('environment and case-insensitive search filters compose',()=>{assert.equal(filterSystems(systems,{environment:'Produção'}).length,3);assert.deepEqual(filterSystems(systems,{query:'erp'}).map(s=>s.id),['ERP-PRD','ERP-QAS','ERP-DEV']);assert.equal(filterSystems(systems,{environment:'Qualidade',query:'BW'}).length,1);});
+test('metrics handle a populated list and empty results',()=>{const m=getMetrics(systems);assert.equal(m.count,9);assert.equal(m.alerts,3);assert.equal(m.critical,1);assert.equal(getMetrics([]).availability,null);});
+test('trend selectors return expected series and safe default',()=>{assert.equal(getTrend('24').length,24);assert.equal(getTrend('7').length,7);assert.deepEqual(getTrend('unknown'),getTrend('24'));});
+test('alerts refer to existing demo systems',()=>{assert.ok(alerts.length>0);assert.ok(alerts.every(a=>systems.some(s=>s.id===a.system)));});
