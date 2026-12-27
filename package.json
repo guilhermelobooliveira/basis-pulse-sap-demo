@@ -1,0 +1,1 @@
+{"name":"basis-pulse-sap-demo","version":"1.0.0","private":false,"type":"module","description":"Painel demonstrativo SAP Basis com dados simulados e sem conexão SAP","scripts":{"test":"node --test"},"engines":{"node":">=18"}}
